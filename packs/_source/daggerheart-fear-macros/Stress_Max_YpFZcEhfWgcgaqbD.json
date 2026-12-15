@@ -1,7 +1,7 @@
 {
   "name": "Stress Max",
   "type": "script",
-  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: \"Stress Maxed!\"\n});",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/blob/main/docs/WIKI.md\nResource.Message({\n    header: \"Stress Maxed!\"\n});",
   "img": "icons/magic/control/fear-fright-white.webp",
   "author": "GDXePEMsAu5yRTkz",
   "scope": "global",

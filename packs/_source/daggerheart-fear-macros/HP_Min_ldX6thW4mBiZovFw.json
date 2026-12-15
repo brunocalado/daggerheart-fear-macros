@@ -1,7 +1,7 @@
 {
   "name": "HP Min",
   "type": "script",
-  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: \"Zero HP!\"\n});",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/blob/main/docs/WIKI.md\nResource.Message({\n    header: \"Zero HP!\"\n});",
   "img": "icons/magic/life/heart-glowing-red.webp",
   "author": "GDXePEMsAu5yRTkz",
   "scope": "global",

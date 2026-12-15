@@ -1,7 +1,7 @@
 {
   "name": "Hope Max",
   "type": "script",
-  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: \"Hope Maxed!\"\n});",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/blob/main/docs/WIKI.md\nResource.Message({\n    header: \"Hope Maxed!\"\n});",
   "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
   "author": "1XySCPpaFX8RnFhs",
   "scope": "global",

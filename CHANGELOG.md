@@ -1,5 +1,6 @@
 # Unreleased
 
+- [Changed] The bundled macros now link to `docs/WIKI.md` in the repository instead of the GitHub wiki page, which is being removed. `docs/WIKI.md` documents the `actor` parameter and who a card's speaker and author are
 - [Fixed] The HP macro dialog said HP Zero is the death move; HP counts marked Hit Points, so the death move is HP Max
 - [Changed] Releases are now published as GitHub releases (`module.zip` + `module.json`) and registered on foundryvtt.com automatically; the manifest URL moved from the `main` branch to the latest GitHub release
 - [Fixed] Resource chat cards for an actor (Hope, Stress, HP, Armor) were signed by the first player who owned it, so with "All Players = Owner" every card came out under the same player. The author is now the player who has the actor assigned as their character, else its only player owner, else the GM

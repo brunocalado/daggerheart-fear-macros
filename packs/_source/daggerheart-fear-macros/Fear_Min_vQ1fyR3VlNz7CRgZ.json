@@ -1,7 +1,7 @@
 {
   "name": "Fear Min",
   "type": "script",
-  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: \"Zero Fear!\"\n});",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/blob/main/docs/WIKI.md\nResource.Message({\n    header: \"Zero Fear!\"\n});",
   "img": "icons/sundries/documents/document-symbol-skull-tan.webp",
   "author": "1XySCPpaFX8RnFhs",
   "scope": "global",
