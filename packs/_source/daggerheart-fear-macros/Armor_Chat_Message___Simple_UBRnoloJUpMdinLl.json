@@ -1,0 +1,23 @@
+{
+  "type": "Macro",
+  "folder": null,
+  "name": "Armor Chat Message - Simple",
+  "color": null,
+  "sorting": "a",
+  "_id": "UBRnoloJUpMdinLl",
+  "description": "",
+  "sort": 800000,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "daggerheart",
+    "systemVersion": "2.7.2",
+    "createdTime": 1786638000000,
+    "modifiedTime": 1786638000000,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!UBRnoloJUpMdinLl"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Stress Min",
+  "type": "script",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: \"Zero Stress!\"\n});",
+  "img": "icons/magic/control/fear-fright-white.webp",
+  "author": "GDXePEMsAu5yRTkz",
+  "scope": "global",
+  "folder": "r2q3GVThx7AA8f7J",
+  "ownership": {
+    "default": 0,
+    "zWDd1mciIe4rp82O": 3,
+    "1XySCPpaFX8RnFhs": 3,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.4",
+    "createdTime": 1785204494025,
+    "modifiedTime": 1785204494025,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_id": "YcaiMSPezfttDaYA",
+  "sort": 0,
+  "_key": "!macros!YcaiMSPezfttDaYA"
+}

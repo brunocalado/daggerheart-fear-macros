@@ -1,0 +1,30 @@
+{
+  "name": "HP Max",
+  "type": "script",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: \"HP Maxed!\"\n});",
+  "img": "icons/magic/life/heart-glowing-red.webp",
+  "author": "GDXePEMsAu5yRTkz",
+  "scope": "global",
+  "folder": "Jq7xk4gyHt8ZQsvz",
+  "ownership": {
+    "default": 0,
+    "zWDd1mciIe4rp82O": 3,
+    "1XySCPpaFX8RnFhs": 3,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": "Macro.IKSGlkFTi19Wkhh8",
+    "exportSource": null,
+    "coreVersion": "14.365",
+    "systemId": "daggerheart",
+    "systemVersion": "2.5.4",
+    "createdTime": 1785204319652,
+    "modifiedTime": 1785204319652,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "sort": 300000,
+  "_id": "N31Syr6ZBF4ARukr",
+  "_key": "!macros!N31Syr6ZBF4ARukr"
+}

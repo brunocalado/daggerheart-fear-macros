@@ -1,0 +1,29 @@
+{
+  "name": "Decrease Fear",
+  "type": "script",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: `${delta} Fear`\n});",
+  "img": "icons/sundries/documents/document-symbol-skull-tan.webp",
+  "author": "1XySCPpaFX8RnFhs",
+  "scope": "global",
+  "folder": "D95N2h5V76DcCsJX",
+  "sort": 100000,
+  "ownership": {
+    "default": 0,
+    "zWDd1mciIe4rp82O": 3,
+    "1XySCPpaFX8RnFhs": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Macro.V99yNDe4uvTUExB8",
+    "duplicateSource": "Macro.PIjyLthMH6v8KRoe",
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "daggerheart",
+    "systemVersion": "1.9.6",
+    "createdTime": 1776348274328,
+    "modifiedTime": 1776348304928,
+    "lastModifiedBy": "1XySCPpaFX8RnFhs"
+  },
+  "_id": "isNROgs2dqwwfoBB",
+  "_key": "!macros!isNROgs2dqwwfoBB"
+}

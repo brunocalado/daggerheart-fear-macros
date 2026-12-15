@@ -1,0 +1,29 @@
+{
+  "name": "Fear Max",
+  "type": "script",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: \"Fear Maxed!\"\n});",
+  "img": "icons/sundries/documents/document-symbol-skull-tan.webp",
+  "author": "1XySCPpaFX8RnFhs",
+  "scope": "global",
+  "folder": "D95N2h5V76DcCsJX",
+  "sort": 100000,
+  "ownership": {
+    "default": 0,
+    "zWDd1mciIe4rp82O": 3,
+    "1XySCPpaFX8RnFhs": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Macro.V99yNDe4uvTUExB8",
+    "duplicateSource": "Macro.isNROgs2dqwwfoBB",
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "daggerheart",
+    "systemVersion": "1.9.6",
+    "createdTime": 1776348274328,
+    "modifiedTime": 1776348309235,
+    "lastModifiedBy": "1XySCPpaFX8RnFhs"
+  },
+  "_id": "RCmxWwgFFtOWVrbZ",
+  "_key": "!macros!RCmxWwgFFtOWVrbZ"
+}

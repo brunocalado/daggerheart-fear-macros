@@ -48,7 +48,7 @@
     }
   ],
   "url": "https://github.com/brunocalado/daggerheart-fear-macros",
-  "manifest": "https://raw.githubusercontent.com/brunocalado/daggerheart-fear-macros/main/module.json",
-  "download": "https://codeload.github.com/brunocalado/daggerheart-fear-macros/zip/main",
+  "manifest": "https://github.com/brunocalado/daggerheart-fear-macros/releases/latest/download/module.json",
+  "download": "https://github.com/brunocalado/daggerheart-fear-macros/releases/latest/download/module.zip",
   "flags": {}
 }

@@ -1,0 +1,30 @@
+{
+  "name": "Armor Max",
+  "type": "script",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: \"Armor Maxed!\"\n});",
+  "img": "icons/svg/shield.svg",
+  "author": "GDXePEMsAu5yRTkz",
+  "scope": "global",
+  "folder": "UBRnoloJUpMdinLl",
+  "ownership": {
+    "default": 0,
+    "zWDd1mciIe4rp82O": 3,
+    "1XySCPpaFX8RnFhs": 3,
+    "GDXePEMsAu5yRTkz": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.365",
+    "systemId": "daggerheart",
+    "systemVersion": "2.7.2",
+    "createdTime": 1786638000003,
+    "modifiedTime": 1786638000003,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "sort": 300000,
+  "_id": "lmK78GiCSoipa3aU",
+  "_key": "!macros!lmK78GiCSoipa3aU"
+}

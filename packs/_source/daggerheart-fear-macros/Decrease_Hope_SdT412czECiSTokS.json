@@ -1,0 +1,29 @@
+{
+  "name": "Decrease Hope",
+  "type": "script",
+  "command": "// Read docs: https://github.com/brunocalado/daggerheart-fear-macros/wiki/Resource.Message()-%E2%80%94-Chat-Card-API\nResource.Message({\n    header: `${delta} Hope`\n});",
+  "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+  "author": "1XySCPpaFX8RnFhs",
+  "scope": "global",
+  "folder": "fZkcdtYoukoazXSm",
+  "ownership": {
+    "default": 0,
+    "zWDd1mciIe4rp82O": 3,
+    "1XySCPpaFX8RnFhs": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.365",
+    "systemId": "daggerheart",
+    "systemVersion": "1.9.6",
+    "createdTime": 1776349763076,
+    "modifiedTime": 1785204338184,
+    "lastModifiedBy": "GDXePEMsAu5yRTkz"
+  },
+  "_id": "SdT412czECiSTokS",
+  "sort": 100000,
+  "_key": "!macros!SdT412czECiSTokS"
+}

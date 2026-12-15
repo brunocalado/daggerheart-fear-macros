@@ -1,0 +1,28 @@
+{
+  "name": "Fear Min",
+  "type": "script",
+  "command": "Resource.Message({\n    header: \"Zero Fear\",\n    text: \"The immediate tension breaks and the danger recedes, allowing a fleeting chance to reclaim your Hope.\"\n});",
+  "img": "icons/sundries/documents/document-symbol-skull-tan.webp",
+  "author": "zWDd1mciIe4rp82O",
+  "scope": "global",
+  "folder": "vRzBHlFK5O2FN2YH",
+  "sort": 100000,
+  "ownership": {
+    "default": 0,
+    "zWDd1mciIe4rp82O": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Macro.V99yNDe4uvTUExB8",
+    "duplicateSource": "Macro.PIjyLthMH6v8KRoe",
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "daggerheart",
+    "systemVersion": "1.4.1",
+    "createdTime": 1766785908686,
+    "modifiedTime": 1776348088291,
+    "lastModifiedBy": "1XySCPpaFX8RnFhs"
+  },
+  "_id": "anLbUufRH088U3ue",
+  "_key": "!macros!anLbUufRH088U3ue"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "Macro",
+  "folder": null,
+  "name": "Fear Chat Message",
+  "color": null,
+  "sorting": "a",
+  "_id": "vRzBHlFK5O2FN2YH",
+  "description": "",
+  "sort": 500000,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "daggerheart",
+    "systemVersion": "1.4.1",
+    "createdTime": 1766785908668,
+    "modifiedTime": 1776348211626,
+    "lastModifiedBy": "1XySCPpaFX8RnFhs"
+  },
+  "_key": "!folders!vRzBHlFK5O2FN2YH"
+}

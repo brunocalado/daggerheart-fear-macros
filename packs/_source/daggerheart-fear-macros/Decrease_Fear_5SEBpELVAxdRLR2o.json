@@ -1,0 +1,28 @@
+{
+  "name": "Decrease Fear",
+  "type": "script",
+  "command": "Resource.Message({\n    header: `${delta} Fear`,\n    text: \"The impending dread transforms into sudden violence as the enemy capitalizes on your vulnerability.\"\n});",
+  "img": "icons/sundries/documents/document-symbol-skull-tan.webp",
+  "author": "zWDd1mciIe4rp82O",
+  "scope": "global",
+  "folder": "vRzBHlFK5O2FN2YH",
+  "ownership": {
+    "default": 0,
+    "zWDd1mciIe4rp82O": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "daggerheart",
+    "systemVersion": "1.4.6",
+    "createdTime": 1768225390412,
+    "modifiedTime": 1776348032784,
+    "lastModifiedBy": "1XySCPpaFX8RnFhs"
+  },
+  "_id": "5SEBpELVAxdRLR2o",
+  "sort": 0,
+  "_key": "!macros!5SEBpELVAxdRLR2o"
+}
