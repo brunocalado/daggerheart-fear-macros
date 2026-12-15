@@ -1,4 +1,4 @@
-# Unreleased
+# 1.3.4
 
 - [Changed] The bundled macros now link to `docs/WIKI.md` in the repository instead of the GitHub wiki page, which is being removed. `docs/WIKI.md` documents the `actor` parameter and who a card's speaker and author are
 - [Fixed] The HP macro dialog said HP Zero is the death move; HP counts marked Hit Points, so the death move is HP Max
