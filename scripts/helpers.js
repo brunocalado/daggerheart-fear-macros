@@ -45,6 +45,11 @@ let _macroActorContext = null;
  * @returns {Promise<void>}
  */
 export async function triggerMacro(settingKey, scope = {}) {
+    // Every GM client watches the update hooks (so each keeps its previous-value cache
+    // current), but only the designated active GM runs the macro. With a GM and an
+    // Assistant GM both online, an isGM check alone would post every card twice.
+    if (game.user !== game.users.activeGM) return;
+
     const uuid = game.settings.get(MODULE_ID, settingKey);
     if (!uuid) return;
 
@@ -129,24 +134,22 @@ export async function buildResourceMessage({ header, text, image, sound, volume 
     // injected by triggerMacro() for Hope macros. Fear macros have neither.
     const effectiveActor = actor || _macroActorContext;
 
-    // Hope messages derive the speaker from the actor (shows character name + active token).
+    // Actor-bound messages take the speaker from the actor (and its token when it is a
+    // synthetic token actor), so the card shows the character's name, not a user's.
     // Fear messages fall back to the header alias since they have no associated actor.
     const speaker = effectiveActor
-        ? ChatMessage.getSpeaker({ actor: effectiveActor })
+        ? ChatMessage.getSpeaker({ actor: effectiveActor, token: effectiveActor.token })
         : { alias: header };
 
     const messageData = { content, speaker };
 
-    // getSpeaker() only controls the visual display (name/avatar in the chat card).
-    // The `author` field determines the actual message author shown in the chat log —
-    // it defaults to game.user.id (the GM, who executes the macro on the server side).
-    // We override it to the actor's player owner so Hope messages appear under their name.
-    // Note: V13 uses `author` (not the deprecated `user` field).
+    // The macro runs on the GM client, so `author` would default to the GM. Attribute
+    // the card to the actor's player only when that player is unambiguous: the one who
+    // has it assigned as their character, else the sole non-GM owner. With several
+    // owners (e.g. "All Players = Owner") there is no right answer, so the GM keeps it.
     if (effectiveActor) {
-        const owner = game.users.find(
-            u => !u.isGM && effectiveActor.testUserPermission(u, "OWNER")
-        );
-        if (owner) messageData.author = owner.id;
+        const author = resolveActorAuthor(effectiveActor);
+        if (author) messageData.author = author.id;
     }
 
     await ChatMessage.create(messageData);
@@ -159,4 +162,19 @@ export async function buildResourceMessage({ header, text, image, sound, volume 
             loop: false
         }, true);
     }
+}
+
+/**
+ * Pick the player a chat card about this actor should be attributed to.
+ * `user.character` is checked whether or not that user is online, because the
+ * message is created by the GM on the player's behalf.
+ * @param {Actor} actor
+ * @returns {User|null} The player, or null when none is unambiguous.
+ */
+function resolveActorAuthor(actor) {
+    const assigned = game.users.find(u => !u.isGM && u.character?.id === actor.id);
+    if (assigned) return assigned;
+
+    const owners = game.users.filter(u => !u.isGM && actor.testUserPermission(u, "OWNER"));
+    return owners.length === 1 ? owners[0] : null;
 }

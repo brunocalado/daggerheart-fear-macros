@@ -1,3 +1,8 @@
+# Unreleased
+
+- [Fixed] Resource chat cards for an actor (Hope, Stress, HP, Armor) were signed by the first player who owned it, so with "All Players = Owner" every card came out under the same player. The author is now the player who has the actor assigned as their character, else its only player owner, else the GM
+- [Fixed] With more than one GM online (e.g. a GM and an Assistant GM), every triggered macro ran once per GM and posted duplicate cards; only the active GM runs it now
+
 # 1.3.3
 
 - [Fixed] Marking/clearing more than 1 point of Hope, Stress, HP, Fear, or Armor in a single update showed a hardcoded "+1"/"-1" in the chat message instead of the real amount, since triggered macros had no access to the actual change
