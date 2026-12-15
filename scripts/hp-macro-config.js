@@ -47,8 +47,8 @@ export class HpMacroConfig extends foundry.applications.api.HandlebarsApplicatio
         const slots = [
             { key: "hpIncrease", label: "Increase HP", hint: "Triggered when a player actor's HP increases (not at Max)." },
             { key: "hpDecrease", label: "Decrease HP", hint: "Triggered when a player actor's HP decreases (not 0)." },
-            { key: "hpMax",      label: "HP Max",      hint: "Triggered instead of Increase when HP reaches its maximum value." },
-            { key: "hpZero",     label: "HP Zero (0)", hint: "Triggered instead of Decrease when HP reaches exactly 0 (death move)." }
+            { key: "hpMax",      label: "HP Max",      hint: "Triggered instead of Increase when every HP is marked (death move)." },
+            { key: "hpZero",     label: "HP Zero (0)", hint: "Triggered instead of Decrease when every HP is cleared." }
         ];
 
         for (const slot of slots) {

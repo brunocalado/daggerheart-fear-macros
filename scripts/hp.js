@@ -54,11 +54,12 @@ function handleHpChange(actor, newHp, previous) {
     // instead of a static "+1"/"-1" that's wrong for multi-point edits.
     const scope = { actor, newValue: newHp, previousValue: previous, delta: newHp - previous, max: maxHp };
 
-    // Priority 1: Reached maximum
+    // Priority 1: Reached maximum. The value counts marked Hit Points, so this is
+    // every HP marked: the Daggerheart death move trigger point.
     if (maxHp > 0 && newHp >= maxHp) {
         triggerMacro('hpMax', scope);
     }
-    // Priority 2: Reached zero (Daggerheart death move trigger point)
+    // Priority 2: Reached zero (every Hit Point cleared)
     else if (newHp <= 0) {
         triggerMacro('hpZero', scope);
     }
