@@ -1,4 +1,4 @@
-<div class="fear-macro-config-app">
+<div class="fmc-body">
 
   <p class="fmc-instructions">
     <i class="fas fa-circle-info"></i>
@@ -6,7 +6,7 @@
   </p>
 
   <div class="fmc-toolbar">
-    <button type="button" class="fmc-get-defaults-btn">
+    <button type="button" class="fmc-get-defaults-btn" data-action="assignDefaults">
       <i class="fas fa-wand-magic-sparkles"></i>
       Get Default Macros
     </button>
@@ -19,15 +19,16 @@
       <span class="fmc-hint">{{hint}}</span>
     </div>
 
-    <div class="fmc-drop-zone" data-key="{{key}}">
+    <div class="fmc-drop-zone" data-setting="{{setting}}">
       <i class="fas fa-file-code fmc-drop-icon"></i>
       <span class="fmc-macro-name {{#unless macroName}}is-empty{{/unless}}">
         {{#if macroName}}{{macroName}}{{else}}Drop a Macro here{{/if}}
       </span>
-      <button type="button" class="fmc-clear-btn" title="Remove macro"
-        style="{{#unless macroName}}display:none{{/unless}}">
+      {{#if macroName}}
+      <button type="button" class="fmc-clear-btn" data-action="clearMacro" title="Remove macro">
         <i class="fas fa-times"></i>
       </button>
+      {{/if}}
     </div>
   </div>
   {{/each}}

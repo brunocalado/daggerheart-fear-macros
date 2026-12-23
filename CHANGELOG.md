@@ -1,3 +1,7 @@
+# Unreleased
+
+- [Fixed] Macro slots are highlighted while something is dragged over them; the highlight never showed before
+
 # 1.3.4
 
 - [Changed] The bundled macros now link to `docs/WIKI.md` in the repository instead of the GitHub wiki page, which is being removed. `docs/WIKI.md` documents the `actor` parameter and who a card's speaker and author are
