@@ -117,7 +117,7 @@ Install it from the Foundry VTT module browser, or use this manifest link in the
 https://github.com/brunocalado/daggerheart-fear-macros/releases/latest/download/module.json
 ```
 
-It requires Foundry VTT 14 and the Daggerheart system.
+It requires Foundry VTT 14 and version 2.14.1 or later of the Daggerheart system.
 
 ## Changelog
 

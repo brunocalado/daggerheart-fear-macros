@@ -1,5 +1,6 @@
 # Unreleased
 
+- [Breaking][Changed] Requires Daggerheart 2.14.1 or later
 - [Changed] Armor triggers count every Armor mark a character has, so marks on a shield or on a feature that grants Armor run the macros too, and `max` is the character's Armor Score
 - [Fixed] The first Fear change in a new world ran no macro, and the next one reported the wrong amount
 - [Fixed] Fear Max and Fear Zero ran again when the GM pushed Fear past a limit it had already reached
