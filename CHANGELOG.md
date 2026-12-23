@@ -1,4 +1,4 @@
-# Unreleased
+# 1.4.0
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1 or later
 - [Changed] Armor triggers count every Armor mark a character has, so marks on a shield or on a feature that grants Armor run the macros too, and `max` is the character's Armor Score
