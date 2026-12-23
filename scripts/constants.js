@@ -13,6 +13,7 @@ export const FEAR_SETTING_KEY = 'daggerheart.ResourcesFear';
  * Every watched resource and its four triggers.
  * `setting` is the world setting that stores the assigned macro's UUID. Those keys are in users'
  * worlds, so never rename one. Fear's predate the other resources, hence their different pattern.
+ * `systemKey` is the resource's key in `actor.system.resources`; Fear is a system setting and has none.
  * `defaultMacro` names the bundled compendium macro that "Get Default Macros" assigns.
  */
 export const RESOURCES = {
@@ -31,6 +32,7 @@ export const RESOURCES = {
         }
     },
     hope: {
+        systemKey: 'hope',
         label: 'Hope',
         icon: 'fas fa-sun',
         menu: 'hopeConfigMenu',
@@ -43,6 +45,7 @@ export const RESOURCES = {
         }
     },
     stress: {
+        systemKey: 'stress',
         label: 'Stress',
         icon: 'fas fa-heart-crack',
         menu: 'stressConfigMenu',
@@ -55,6 +58,7 @@ export const RESOURCES = {
         }
     },
     hp: {
+        systemKey: 'hitPoints',
         label: 'HP',
         icon: 'fas fa-heart-pulse',
         menu: 'hpConfigMenu',
@@ -67,13 +71,14 @@ export const RESOURCES = {
         }
     },
     armor: {
+        systemKey: 'armor',
         label: 'Armor',
         icon: 'fas fa-shield-halved',
         menu: 'armorConfigMenu',
-        menuHint: "Assign macros to each Armor trigger event (non-GM player actors' equipped armor only).",
+        menuHint: 'Assign macros to each Armor trigger event (non-GM player actors only).',
         triggers: {
-            increase: { setting: 'armorIncrease', defaultMacro: 'Increase Armor', label: 'Increase Armor', hint: "Triggered when a player actor's equipped Armor is marked (not at Max)." },
-            decrease: { setting: 'armorDecrease', defaultMacro: 'Decrease Armor', label: 'Decrease Armor', hint: "Triggered when a player actor's equipped Armor marks are cleared (not 0)." },
+            increase: { setting: 'armorIncrease', defaultMacro: 'Increase Armor', label: 'Increase Armor', hint: 'Triggered when a player actor marks Armor (not at Max).' },
+            decrease: { setting: 'armorDecrease', defaultMacro: 'Decrease Armor', label: 'Decrease Armor', hint: 'Triggered when a player actor clears Armor marks (not 0).' },
             max: { setting: 'armorMax', defaultMacro: 'Armor Max', label: 'Armor Max', hint: 'Triggered instead of Increase when all Armor slots are marked.' },
             zero: { setting: 'armorZero', defaultMacro: 'Armor Min', label: 'Armor Zero (0)', hint: 'Triggered instead of Decrease when Armor has no marks left.' }
         }

@@ -1,5 +1,10 @@
 # Unreleased
 
+- [Changed] Armor triggers count every Armor mark a character has, so marks on a shield or on a feature that grants Armor run the macros too, and `max` is the character's Armor Score
+- [Fixed] The first Fear change in a new world ran no macro, and the next one reported the wrong amount
+- [Fixed] Fear Max and Fear Zero ran again when the GM pushed Fear past a limit it had already reached
+- [Fixed] The first Hope, Stress, HP or Armor change of a character created, or given to a player, after the world loaded ran no macro
+- [Fixed] Hope, Stress and HP macros ran again when a value was written above the maximum it already had
 - [Fixed] Macro slots are highlighted while something is dragged over them; the highlight never showed before
 
 # 1.3.4

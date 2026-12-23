@@ -6,11 +6,11 @@ declare or import them — just reference the names directly in the macro body.
 
 | Variable | Type | Available on | Description |
 |---|---|---|---|
-| `actor` | `Actor` | Hope, Stress, HP, Armor | The character whose resource changed. For Armor, this is the owner of the equipped armor item. Not present for Fear (a world-level resource with no single actor). |
+| `actor` | `Actor` | Hope, Stress, HP, Armor | The character whose resource changed. Not present for Fear (a world-level resource with no single actor). |
 | `newValue` | `number` | All | The resource's value after the change. |
 | `previousValue` | `number` | All | The resource's value before the change. |
 | `delta` | `number` | All | `newValue - previousValue`. Negative when the resource went down. |
-| `max` | `number` | All | The resource's current maximum (Fear's dynamic system max, or the character's/item's max). |
+| `max` | `number` | All | The resource's current maximum (the maximum Fear from the system settings, or the character's own maximum). For Armor, the character's Armor Score. |
 
 This is what solves the "I marked 2 Hope at once but the chat message still says +1" problem —
 build the message text from `delta`/`newValue` instead of hardcoding it:
@@ -25,7 +25,7 @@ Resource.Message({
 ```
 
 ```js
-// Example: macro assigned to "Armor Increase" — marks were just added to the equipped armor
+// Example: macro assigned to "Armor Increase" — the character just marked Armor
 Resource.Message({
     header: `Armor marked (+${delta})`,
     text: `${actor.name}'s armor now has ${newValue} of ${max} slots marked.`,

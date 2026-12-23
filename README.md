@@ -19,7 +19,7 @@ The module watches five resources. Fear is global; the other four are watched on
 - Hope.
 - Stress.
 - Hit Points.
-- Armor, counted as the marks on the character's equipped Armor item.
+- Armor, counted as all the marks a character has, on the equipped armor and on anything else that grants Armor Score, such as a shield.
 
 Each resource has four triggers (increase, decrease, max and zero), and you assign a separate macro to each one. Fear Max uses the maximum Fear set in the system's Homebrew settings.
 
@@ -83,14 +83,14 @@ Hit Points count the Hit Points a character has marked, so taking damage makes t
 
 ### Armor
 
-Armor marks live on the character's equipped Armor item, not on the actor, so these triggers watch that item.
+Armor counts every Armor mark a character has: the ones on the equipped armor and the ones on anything else that grants Armor Score, such as a shield. The maximum is the character's Armor Score. Equipping or removing something with marks on it changes the total but runs no macro.
 
 | Slot | When it runs |
 | :--- | :--- |
-| **Increase Armor** | The equipped Armor is marked, but not every slot. |
-| **Decrease Armor** | Marks are cleared from the equipped Armor, but not all of them. |
+| **Increase Armor** | A character marks Armor but does not mark every slot. |
+| **Decrease Armor** | A character clears Armor marks but still has some. |
 | **Armor Max** | Every Armor slot is marked. |
-| **Armor Zero (0)** | The equipped Armor has no marks left. |
+| **Armor Zero (0)** | All Armor marks are cleared. |
 
 The macros run on one client only, the active GM's, so an effect never plays twice. Hope, Stress, HP and Armor macros receive the `actor` variable in scope, so the macro can refer to the character whose resource changed. Every trigger, Fear included, also receives `newValue`, `previousValue`, `delta` and `max`, so the macro can report the real amount changed. See [docs/WIKI.md](docs/WIKI.md#macro-scope-variables) for details.
 

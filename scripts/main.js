@@ -8,12 +8,8 @@
 
 import { MODULE_ID, RESOURCES } from './constants.js';
 import { createMacroConfig } from './macro-config.js';
-import { initializeFearCache } from './fear.js';
-import { initializeHopeCache } from './hope.js';
-import { initializeStressCache } from './stress.js';
-import { initializeHpCache } from './hp.js';
-import { initializeArmorCache } from './armor.js';
 import { buildResourceMessage } from './helpers.js';
+import { startWatching } from './watcher.js';
 
 Hooks.once('init', () => {
     for (const [id, resource] of Object.entries(RESOURCES)) {
@@ -36,13 +32,8 @@ Hooks.once('init', () => {
 });
 
 Hooks.once('ready', async () => {
-    initializeFearCache();
-    initializeHopeCache();
-    initializeStressCache();
-    initializeHpCache();
-    initializeArmorCache();
-
     if (!game.user.isGM) return;
+    startWatching();
     await migrateFearMacroNames();
 
     // --- Public API ---

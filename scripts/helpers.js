@@ -6,7 +6,7 @@
  * it under the terms of the GNU General Public License version 3.
  */
 
-import { MODULE_ID } from './constants.js';
+import { MODULE_ID, RESOURCES } from './constants.js';
 
 /**
  * Resolve the UUID of one of this module's bundled example macros, by name.
@@ -41,24 +41,21 @@ export async function findDefaultMacroUuid(macroName, folderName = null) {
 let _macroActorContext = null;
 
 /**
- * Resolve the stored macro UUID and execute it.
+ * Run the macro assigned to a trigger, if there is one.
  * fromUuid works for both world macros and compendium macros in v14.
- * @param {string} settingKey - One of the macro setting keys (e.g. macroIncrease, hopeMax)
- * @param {object} [scope={}] - Optional scope injected into the macro's execution context.
- *                              Fear/Hope/Stress/HP/Armor triggers pass { newValue, previousValue, delta, max }
- *                              so the macro can report the real amount changed instead of a static string.
- *                              Hope/Stress/HP/Armor triggers additionally pass { actor } (Armor: the equipped
- *                              armor item's owning actor) so the script can use it as a local variable and
- *                              pass it to Resource.Message() to derive the correct chat speaker.
+ * @param {string} resourceId - A key of RESOURCES
+ * @param {"increase"|"decrease"|"max"|"zero"} trigger
+ * @param {object} scope      - Variables injected into the macro: { newValue, previousValue, delta, max }, so it
+ *                              can report the real amount changed, and { actor } for every resource but Fear.
  * @returns {Promise<void>}
  */
-export async function triggerMacro(settingKey, scope = {}) {
-    // Every GM client watches the update hooks (so each keeps its previous-value cache
-    // current), but only the designated active GM runs the macro. With a GM and an
-    // Assistant GM both online, an isGM check alone would post every card twice.
+export async function triggerMacro(resourceId, trigger, scope) {
+    // Every GM client watches for changes, so each one knows the previous values, but only the
+    // active GM runs the macro. With a GM and an Assistant GM both online, an isGM check alone
+    // would post every card twice.
     if (game.user !== game.users.activeGM) return;
 
-    const uuid = game.settings.get(MODULE_ID, settingKey);
+    const uuid = game.settings.get(MODULE_ID, RESOURCES[resourceId].triggers[trigger].setting);
     if (!uuid) return;
 
     const macro = await fromUuid(uuid).catch(() => null);
