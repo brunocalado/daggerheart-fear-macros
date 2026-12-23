@@ -56,7 +56,7 @@ Resource.Message(options)
 | `image` | `string` | No | `undefined` | Path to a background image for the body area. **Only used when `text` is also provided.** |
 | `sound` | `string` | No | `undefined` | Path to an audio file to broadcast to all connected clients. |
 | `volume` | `number` | No | `0.8` | Playback volume for the sound, from `0.1` to `1.0`. |
-| `actor` | `Actor` | No | the triggering actor | The character the card is about. Sets the chat speaker to that character (and its token, if any) and the message author to its player (see [Speaker and author](#speaker-and-author)). Trigger macros for Hope, Stress, HP and Armor fill this in automatically, so passing `actor` is optional there. |
+| `actor` | `Actor` | No | the triggering actor | The character the card is about. Sets the chat speaker to that character (and its token, if any) and, when the GM runs the macro, the message author to its player (see [Speaker and author](#speaker-and-author)). Trigger macros for Hope, Stress, HP and Armor fill this in automatically, so passing `actor` is optional there. |
 
 Image and sound paths in the examples below are placeholders: point them at files in your own world or data folder.
 
@@ -145,7 +145,7 @@ Resource.Message({
 Who the card appears to come from depends on whether it is about a character.
 
 - Fear cards, and any call without an `actor`, use the `header` as the speaker name, and the message author is the user who ran the macro (the GM, for trigger macros).
-- Hope, Stress, HP and Armor cards, and any call with an `actor`, show the character's name (or its token's) as the speaker. The message author is the player who has that character assigned in **User Configuration**; if none does, the character's only player owner; if it has several player owners, the GM.
+- Hope, Stress, HP and Armor cards, and any call with an `actor`, show the character's name (or its token's) as the speaker. When the GM's client runs the macro, as it does for every trigger, the message author is the player who has that character assigned in **User Configuration**; if none does, the character's only player owner; if it has several player owners, the GM. When a player runs the macro, the author is that player.
 
 Trigger macros run on one client only, the active GM's, so each change posts a single card even with several GMs connected.
 

@@ -12,6 +12,9 @@ import { buildResourceMessage } from './helpers.js';
 import { startWatching } from './watcher.js';
 
 Hooks.once('init', () => {
+    // Public API, on every client: any user's macro can call Resource.Message() without imports.
+    globalThis.Resource = { Message: buildResourceMessage };
+
     for (const [id, resource] of Object.entries(RESOURCES)) {
         // Macro UUIDs, edited through the menu below and hidden from the settings list.
         for (const { setting } of Object.values(resource.triggers)) {
@@ -35,18 +38,6 @@ Hooks.once('ready', async () => {
     if (!game.user.isGM) return;
     startWatching();
     await migrateFearMacroNames();
-
-    // --- Public API ---
-    // Exposed on globalThis so macros can call Resource.Message() without imports.
-    // Defined here (ready) to ensure game context is available at call time.
-    globalThis.Resource = {
-        /**
-         * Send a styled Daggerheart chat card and optionally play a broadcast sound.
-         * @param {object} options - See buildResourceMessage() for full parameter docs.
-         * @returns {Promise<void>}
-         */
-        Message: (options) => buildResourceMessage(options)
-    };
 });
 
 /**

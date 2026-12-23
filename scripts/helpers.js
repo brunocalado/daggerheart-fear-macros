@@ -33,14 +33,6 @@ export async function findDefaultMacroUuid(macroName, folderName = null) {
 }
 
 /**
- * Transient actor context set by triggerMacro() before executing a Hope macro.
- * buildResourceMessage() consumes this as an automatic fallback so macros do not
- * need to pass `actor` explicitly. Cleared in a finally block after execution.
- * @type {Actor|null}
- */
-let _macroActorContext = null;
-
-/**
  * Run the macro assigned to a trigger, if there is one.
  * fromUuid works for both world macros and compendium macros in v14.
  * @param {string} resourceId - A key of RESOURCES
@@ -66,15 +58,16 @@ export async function triggerMacro(resourceId, trigger, scope) {
     }
 
     try {
-        // Expose actor context so buildResourceMessage() can derive the correct
-        // speaker and author automatically, even if the macro script does not
-        // pass actor to Resource.Message() explicitly.
-        _macroActorContext = scope.actor || null;
-        await macro.execute(scope);
+        await macro.execute({
+            ...scope,
+            // Hides the global Resource inside this run only. A macro that does not pass `actor` still
+            // gets its own, even if it waits while another character's macro runs.
+            Resource: {
+                Message: options => buildResourceMessage({ ...options, actor: options?.actor ?? scope.actor })
+            }
+        });
     } catch (err) {
         console.error(`${MODULE_ID} | Macro execution error:`, err);
-    } finally {
-        _macroActorContext = null;
     }
 }
 
@@ -91,8 +84,8 @@ export async function triggerMacro(resourceId, trigger, scope) {
  * @param {number}     [options.volume=0.8]    - Optional. Playback volume (0.0–1.0). Defaults to 0.8.
  * @param {Actor|null} [options.actor=null]    - Optional. When provided, derives the chat speaker from this actor
  *                                              via ChatMessage.getSpeaker(), showing the character name and active token.
- *                                              Hope macros receive this automatically via macro.execute(scope).
- *                                              Omit for Fear messages (speaker falls back to { alias: header }).
+ *                                              Trigger macros fill it in by themselves, see triggerMacro().
+ *                                              Without it, as for Fear, the speaker is the header text.
  * @returns {Promise<void>}
  */
 export async function buildResourceMessage({ header, text, image, sound, volume = 0.8, actor = null } = {}) {
@@ -135,25 +128,22 @@ export async function buildResourceMessage({ header, text, image, sound, volume 
 </div>`;
     }
 
-    // Resolve actor: explicit param takes priority, then the transient context
-    // injected by triggerMacro() for Hope macros. Fear macros have neither.
-    const effectiveActor = actor || _macroActorContext;
-
     // Actor-bound messages take the speaker from the actor (and its token when it is a
     // synthetic token actor), so the card shows the character's name, not a user's.
     // Fear messages fall back to the header alias since they have no associated actor.
-    const speaker = effectiveActor
-        ? ChatMessage.getSpeaker({ actor: effectiveActor, token: effectiveActor.token })
+    const speaker = actor
+        ? ChatMessage.getSpeaker({ actor, token: actor.token })
         : { alias: header };
 
     const messageData = { content, speaker };
 
-    // The macro runs on the GM client, so `author` would default to the GM. Attribute
+    // Trigger macros run on the GM client, so `author` would default to the GM. Attribute
     // the card to the actor's player only when that player is unambiguous: the one who
     // has it assigned as their character, else the sole non-GM owner. With several
     // owners (e.g. "All Players = Owner") there is no right answer, so the GM keeps it.
-    if (effectiveActor) {
-        const author = resolveActorAuthor(effectiveActor);
+    // Only a GM may create a message in another user's name, so a player's card stays theirs.
+    if (actor && game.user.isGM) {
+        const author = resolveActorAuthor(actor);
         if (author) messageData.author = author.id;
     }
 

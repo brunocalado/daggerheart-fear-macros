@@ -5,6 +5,8 @@
 - [Fixed] Fear Max and Fear Zero ran again when the GM pushed Fear past a limit it had already reached
 - [Fixed] The first Hope, Stress, HP or Armor change of a character created, or given to a player, after the world loaded ran no macro
 - [Fixed] Hope, Stress and HP macros ran again when a value was written above the maximum it already had
+- [Fixed] `Resource.Message()` was missing on players' clients; any user's macro can call it now
+- [Fixed] A macro that waited before calling `Resource.Message()` could post its card under another character, or under none
 - [Fixed] Macro slots are highlighted while something is dragged over them; the highlight never showed before
 
 # 1.3.4
