@@ -25,7 +25,7 @@ Resource.Message({
 ```
 
 ```js
-// Example: macro assigned to "Armor Increase" — the character just marked Armor
+// Example: macro assigned to "Increase Armor" — the character just marked Armor
 Resource.Message({
     header: `Armor marked (+${delta})`,
     text: `${actor.name}'s armor now has ${newValue} of ${max} slots marked.`,
